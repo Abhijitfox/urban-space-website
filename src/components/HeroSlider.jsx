@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight, faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
 const slides = [
   {
     id: 1,
@@ -82,7 +83,7 @@ const HeroSlider = () => {
           )}
 
           {/* OVERLAY */}
-          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-black/50" />
 
           {/* TEXT CONTENT */}
           <div
@@ -110,16 +111,15 @@ const HeroSlider = () => {
               {slide.subtitle}
             </p>
 
-            <button
-              className="
-                bg-white text-black font-semibold shadow-lg rounded-lg
-                px-5 py-2 text-[10px] sm:text-sm
-                sm:px-6 sm:py-2 md:px-8 md:py-3 
-                hover:bg-gray-200 transition 
-                w-fit
-              "
+          
+      <button
+              onClick={() => setOpenModal(true)}
+              className="px-3 py-2 shadow-md rounded-lg bg-gradient-to-r 
+                         from-sky-600 to-teal-500 text-white 
+                         font-semibold hover:scale-[1.02] transition flex items-center gap-2 w-fit"
             >
               EXPLORE OUR WORK
+              <FontAwesomeIcon icon={faArrowRight} />
             </button>
           </div>
         </div>
@@ -148,19 +148,20 @@ const HeroSlider = () => {
         absolute bottom-6 sm:bottom-8 md:bottom-10 
         right-6 sm:right-10 flex items-center gap-2 sm:gap-3
       ">
+        
         <button
           onClick={prevSlide}
           className="p-1 sm:p-2 border border-white/60 rounded-full text-white hover:bg-white/20 transition"
         >
           <FiChevronLeft size={18} className="sm:w-5 sm:h-5" />
         </button>
-
-        <button
+         <button
           onClick={nextSlide}
           className="p-1 sm:p-2 border border-white/60 rounded-full text-white hover:bg-white/20 transition"
         >
           <FiChevronRight size={18} className="sm:w-5 sm:h-5" />
         </button>
+
       </div>
     </div>
   );
